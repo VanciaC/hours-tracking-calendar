@@ -709,6 +709,13 @@ The wildcard sends every company subdomain to the server, with nothing to add fo
 IPv6 (AAAA records) can be added once IPv4 works: Let's Encrypt tries IPv6 first when it exists,
 so a broken IPv6 setup would block the certificates.
 
+### Another project on the same server
+
+Caddy holds ports 80 and 443, so it also answers for the other projects of the server. Each one gets
+a block with its own name in `docker/web/Caddyfile`, and joins the external Docker network `proxy`
+with only its web container: databases and services stay in their own project's network.
+`uchi.defilenmots.wakaba.fr` works this way. If that project is down, only its own address answers 502.
+
 ### Emails
 
 Production sends through **Brevo**'s SMTP relay (`MAIL_*` in `.env.prod`). Once, in Brevo:
@@ -734,6 +741,7 @@ chmod 700 secrets secrets/jwt && chmod 600 secrets/jwt/private.pem
 cp .env.prod.example .env.prod && chmod 600 .env.prod   # then fill it in
 alias dc='docker compose -f docker-compose.prod.yml --env-file .env.prod'
 
+docker network create proxy                              # shared with the other projects
 dc up -d --build
 dc ps                                                    # every service "healthy"
 dc exec auth-service php artisan tenant:create <slug> "<name>" --admin=<email>

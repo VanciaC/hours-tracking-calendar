@@ -7,6 +7,12 @@
 	}
 }
 
+# "De fil en mots", another project on the same server, with its own Docker Compose stack.
+# Caddy reaches it over the shared "proxy" network. This exact name wins over "https://" below.
+uchi.defilenmots.wakaba.fr {
+	reverse_proxy defilenmots:80
+}
+
 https:// {
 	tls {
 		on_demand
