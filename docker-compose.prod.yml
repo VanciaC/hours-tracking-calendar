@@ -161,9 +161,19 @@ services:
       # HTTPS certificates survive restarts, so Let's Encrypt is not asked again each time.
       - caddy-data:/data
       - caddy-config:/config
+    # The proxy network leads to the other projects of the server.
+    networks:
+      - default
+      - proxy
     depends_on:
       - router
       - auth-service
+
+# Shared between the projects of the server; scripts/deploy.sh creates it.
+networks:
+  proxy:
+    name: proxy
+    external: true
 
 volumes:
   mysql-data:

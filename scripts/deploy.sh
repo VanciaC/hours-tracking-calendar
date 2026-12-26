@@ -47,6 +47,9 @@ if [[ "$(git rev-parse HEAD)" != "$target" ]]; then
   git merge --ff-only --quiet "$target"
 fi
 
+# The network shared with the other projects of the server.
+docker network inspect proxy >/dev/null 2>&1 || docker network create proxy >/dev/null
+
 compose=(docker compose -f docker-compose.prod.yml --env-file .env.prod)
 "${compose[@]}" build
 # --wait fails the deployment if a service does not become healthy.
