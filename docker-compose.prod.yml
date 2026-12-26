@@ -135,13 +135,18 @@ services:
     volumes:
       - ./router/router.prod.yaml:/dist/config/router.yaml:ro
       - ./router/supergraph.graphql:/dist/schema/supergraph.graphql:ro
+    # restart: true: a new container may get a new address, and the router keeps the old ones in
+    # memory. Compose restarts it whenever a deployment replaces one of these services.
     depends_on:
       auth-service:
         condition: service_healthy
+        restart: true
       planning-service:
         condition: service_healthy
+        restart: true
       payroll-service:
         condition: service_healthy
+        restart: true
 
   web:
     build:
