@@ -714,7 +714,7 @@ so a broken IPv6 setup would block the certificates.
 Caddy holds ports 80 and 443, so it also answers for the other projects of the server. Each one gets
 a block with its own name in `docker/web/Caddyfile`, and joins the external Docker network `proxy`
 with only its web container: databases and services stay in their own project's network.
-`uchi.defilenmots.wakaba.fr` works this way. If that project is down, only its own address answers 502.
+`uchi.de-fil-en-mots.wakaba.fr` works this way. If that project is down, only its own address answers 502.
 
 ### Emails
 
